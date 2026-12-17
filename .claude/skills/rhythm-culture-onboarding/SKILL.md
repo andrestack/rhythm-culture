@@ -117,7 +117,7 @@ Drafting an email is fine. Sending needs their clear yes. Never connect an accou
 Say why, then point to Andre: andre@hinterlandweb.com, 0461 546 818.
 - Where enquiries go, or the enquiry emails (they run on Andre's system). The questions on a form are theirs.
 - Something the site can't do yet: online bookings, an events calendar, a newsletter sign-up.
-- The menu or the whole site's look at once. New sections and layouts on a page are theirs (Claude builds them from the site's blocks).
+- The whole site's look at once, apart from the header. The header (menu, logo bar, phone and quote buttons) and new sections and layouts on a page are theirs (Claude builds sections from the site's blocks).
 - Domain, DNS, email settings, hosting.
 - Student video password.
 - GitHub login or access errors.

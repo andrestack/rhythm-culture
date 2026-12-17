@@ -40,7 +40,8 @@ const money = (v: string) => (v ? `$${Number(v).toLocaleString('en-AU', { minimu
   .product { padding-top: 30px; padding-bottom: 60px; }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; margin-top: 20px; }
   .grid img { width: 100%; border-radius: 4px; }
-  h1 { text-align: left; }
+  /* Product name uses the menu font (Open Sans semi-bold, normal case), at a heading size. */
+  h1 { text-align: left; font-family: 'Open Sans', sans-serif; font-weight: 600; line-height: 1.2; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); }
   .price { font-size: 1.5rem; font-weight: 700; }
   .price s { color: #888; font-weight: 400; }
   .opts { list-style: none; padding: 0; display: grid; gap: 10px; }

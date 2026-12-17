@@ -111,7 +111,7 @@ These change how the whole site works or reach outside it. Explain why, suggest 
 
 - **Where enquiries go and the enquiry emails** (they run on Andre's n8n), and the form machinery: `src/lib/formSchema.ts`, `src/pages/api/form.ts`, `src/components/Form.astro` (validation, spam protection, sending). The validation must never be weakened.
 - **Site settings:** `astro.config.mjs` (apart from adding a redirect line), `keystatic.config.ts`, `package.json`, `.vercel` and environment variables.
-- **The whole site's look at once:** the menu (`src/lib/nav.ts`, apart from removing a deleted page's link), `src/styles/global.css`, layouts, components, and new kinds of block.
+- **The whole site's look at once:** the rest of `src/styles/global.css` and `src/layouts/Base.astro` (everything except the header), other layouts, components, and new kinds of block. **The header is theirs to edit:** menu items in `src/lib/nav.ts`, the `<header>` in `Base.astro`, and the header rules in `global.css` (the block under `/* header */` plus the mobile menu). Keep the sticky bar, the transparent-over-hero look, the dropdowns and the mobile burger working, and check desktop and phone width, at the top and scrolled, on the home page (has a hero) and on a page without one.
 - **Something the site can't do yet:** online bookings, an events calendar, a newsletter sign-up, logins.
 - Domain, DNS, email, hosting, secrets, logins or `.env` files.
 - Never run `npm run import` (it overwrites their edited pages and posts) and never touch `reference/`.
@@ -121,7 +121,7 @@ These change how the whole site works or reach outside it. Explain why, suggest 
 It's their website and they can try new layouts. Every change still has to look like the rest of the site. Before showing them anything, check:
 
 - **Blocks only.** Build sections from the blocks in `blocks.md` (hero, section, columns, feature, testimonials, faq, button, banner, callout, chips, embed). No inline styles, HTML, `<iframe>`, or new CSS. If they want something no block can do, say so and suggest Andre adds a block. Don't fake it.
-- **The site's colours and fonts.** Green `#7cda24`, red `#e02b20`, Assegai headings, Open Sans text. Background colour comes only from a `section` `tone` (grey, white, dark, red, image). No green text on white.
+- **The site's colours and fonts.** Green `#7cda24`, red `#e02b20`, Assegai headings, Open Sans text. Shop product names (cards and product page title) are the one exception: Open Sans semi-bold, normal case, like the menu. Background colour comes only from a `section` `tone` (grey, white, dark, red, image). No green text on white.
 - **One page shape.** One `hero` at the top with the page's only `#` title. `##` for section titles, `###` inside columns and cards. Alternate section tones so bands don't run together. End a sales page with a clear next step (a `button` to the right form or the shop).
 - **Copy their own pages.** Before a new section, open a similar page (`/school-incursions/`, `/classes/`) and reuse its pattern: features in 3s or 4s, testimonials as cards, photos as a gallery row.
 - **Photos.** Compressed WebP (`compress-images`), real alt text, banners landscape and at least 1600 px wide.

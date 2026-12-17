@@ -21,7 +21,8 @@ Read `README.md` first: project map, what is done, next steps.
 - Compress new photos with the `compress-images` skill before committing (WebP by default).
 - Never invent facts, prices, dates or payment links. Ask for them.
 - Deleting a page or product is the owner's call: confirm which one, then do it. If it had a web address, add a redirect to the closest page (CMS skill, "Delete a page or product"). Never delete `thank-you-*` pages: the forms need them. Never commit `.env` or secrets.
-- Keep the look: every change follows the design rules in the CMS skill (blocks only, the site's own colours and fonts, no inline styles or HTML). Green `#7cda24`, red `#e02b20`, Assegai headings, Open Sans body.
+- Keep the look: every change follows the design rules in the CMS skill (blocks only, the site's own colours and fonts, no inline styles or HTML). Green `#7cda24`, red `#e02b20`, Assegai headings, Open Sans body. Exception: shop product names (shop cards and the product page title) are Open Sans semi-bold, like the menu.
+- **The header is the owner's to edit**: the menu items (`src/lib/nav.ts`), the `<header>` markup in `src/layouts/Base.astro`, and the header rules in `src/styles/global.css` (the block under `/* header */` and the mobile menu). Keep it working: sticky bar, transparent over a hero at the top of the page and solid once scrolled, mobile burger menu, dropdowns. After any header change, check desktop and phone width, at the top and scrolled, on a page with a hero (home) and one without. Change only the header: leave the rest of `Base.astro` and `global.css` alone.
 - Do not run `npm run import` (a guard stops it overwriting, but never pass `--force`) and never edit `reference/`.
 - Never run `git push --force`, `git reset --hard`, `git clean`, or `git rebase`, and never delete branches. If git gets into a state you don't understand, stop and tell the owner to contact Andre.
 - If a step fails because of a login, permission or network problem (push, pull request, `npm install`), stop and explain it in plain words. Never work around it by changing git settings or remotes, or by pasting tokens or passwords anywhere.
@@ -31,6 +32,6 @@ Read `README.md` first: project map, what is done, next steps.
 
 - **Where enquiries go and the enquiry emails.** They run on Andre's n8n workflow, outside this repo. Also `src/lib/formSchema.ts`, `src/pages/api/form.ts` and `src/components/Form.astro`: validation, spam protection, sending. Changing a form's questions in `src/lib/forms.ts` is the owner's (CMS skill, "Change a form").
 - `astro.config.mjs` (except adding one redirect line for a deleted or moved page), `keystatic.config.ts`, `package.json`, `.gitattributes`, environment variables.
-- New kinds of block, the menu (`src/lib/nav.ts`), `src/styles/global.css`, layouts and components: anything that changes the whole site's look at once.
+- New kinds of block, the rest of `src/styles/global.css` and `src/layouts/Base.astro` (everything except the header), other layouts and components: anything that changes the whole site's look at once. The header is the owner's (see Rules).
 - Something the site can't do yet: online bookings, an events calendar, a newsletter sign-up, logins.
 - Domain, DNS, email, hosting, and logins for GitHub, Vercel or Stripe.
